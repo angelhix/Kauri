@@ -127,7 +127,7 @@ npm run db:studio
 | `npm run db:studio` | Ouvre Drizzle Studio. |
 
 ## Tests
-n
+
 ```bash
 npm test
 npm run build
