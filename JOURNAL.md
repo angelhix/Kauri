@@ -42,3 +42,26 @@
 - Profil Supabase : prénom, nom et nom complet sont envoyés comme métadonnées Auth.
 - Confirmation : le projet distant exige encore l’e-mail de confirmation. Pour une connexion immédiate, désactiver « Confirm email » dans Supabase Dashboard > Authentication > Providers > Email; ce réglage ne peut pas être modifié depuis le client ni par la clé publique.
 - Vérification : formulaire observé dans le navigateur sans Google en mode inscription; `npm test` passe avec 6 fichiers et 14 tests; `npm run build` réussit.
+
+## 2026-12-23 — Connexion Google et inscription e-mail
+
+- Connexion Google : l’intégration Lovable OAuth locale 404 a été remplacée par `supabase.auth.signInWithOAuth({ provider: "google" })`.
+- Google n’est affiché que sur le mode « Se connecter »; il n’est pas proposé pour créer un compte.
+- Inscription : les champs prénom, nom, e-mail et mot de passe appellent `supabase.auth.signUp` puis restent en attente de confirmation e-mail.
+- Renvoi : `supabase.auth.resend({ type: "signup", email })` permet de redemander le lien de confirmation.
+- Configuration Supabase requise : activer Google dans Authentication > Providers, puis autoriser les redirect URLs locales et Vercel, notamment `/auth`.
+- Google Cloud requis : ajouter l’URI callback Supabase `https://<project-ref>.supabase.co/auth/v1/callback` aux redirect URIs autorisées.
+- Vérifications : 6 fichiers de test, 15 tests passants; build de production réussi.
+
+## 2026-12-23 — Nouveau projet Supabase
+
+- Nouveau projet configuré localement : `https://pkswpjhrtcdgpgosnshb.supabase.co`.
+- Les valeurs publiques sont stockées dans `.env.local`, qui est ignoré par Git.
+- Auth répond `HTTP 200`; REST répond normalement `401` sans session.
+- Build de production réussi avec la nouvelle configuration.
+
+## 2026-12-23 — Script SQL du nouveau projet
+
+- Script prêt : `supabase/new-project.sql` contient les tables, politiques RLS, fonctions et invitations pour l’application Supabase.
+- À exécuter une fois dans Supabase SQL Editor sur le nouveau projet `pkswpjhrtcdgpgosnshb`.
+- Ne pas exécuter `database/migrations/0000_mature_starfox.sql` pour cette application : il décrit un autre système d’authentification (Better Auth).

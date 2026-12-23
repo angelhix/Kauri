@@ -1,5 +1,12 @@
 import { supabase } from "@/integrations/supabase/client";
 
+export function signInWithGoogle(redirectTo: string) {
+  return supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo },
+  });
+}
+
 export function signUpWithEmail(
   email: string,
   password: string,

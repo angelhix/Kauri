@@ -1,19 +1,35 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { resendSignupConfirmation, signUpWithEmail } from "./auth-email";
+import { resendSignupConfirmation, signInWithGoogle, signUpWithEmail } from "./auth-email";
 
-const { signUp, resend } = vi.hoisted(() => ({
+const { signInWithOAuth, signUp, resend } = vi.hoisted(() => ({
+  signInWithOAuth: vi.fn(),
   signUp: vi.fn(),
   resend: vi.fn(),
 }));
 
 vi.mock("@/integrations/supabase/client", () => ({
-  supabase: { auth: { signUp, resend } },
+  supabase: { auth: { signInWithOAuth, signUp, resend } },
 }));
 
-describe("email account confirmation", () => {
+describe("account authentication", () => {
   beforeEach(() => {
+    signInWithOAuth.mockReset();
     signUp.mockReset();
     resend.mockReset();
+  });
+
+  it("uses Google only as OAuth login", async () => {
+    signInWithOAuth.mockResolvedValue({
+      data: { url: "https://accounts.google.test" },
+      error: null,
+    });
+
+    await signInWithGoogle("https://example.test/dashboard");
+
+    expect(signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: "https://example.test/dashboard" },
+    });
   });
 
   it("registers the supplied email with the app callback URL", async () => {
