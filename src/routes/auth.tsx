@@ -113,10 +113,22 @@ function AuthPage() {
     setBusy(true);
     setMsg(null);
     try {
-      const { error } = await signInWithGoogle(window.location.origin + next);
-      if (error) setMsg("Connexion Google impossible. Vérifie que le fournisseur est configuré.");
-    } catch {
-      setMsg("Connexion Google impossible. Réessaie dans quelques instants.");
+      const { data, error } = await signInWithGoogle(window.location.origin + next);
+      if (error) {
+        setMsg(
+          error.message
+            ? `Connexion Google impossible : ${error.message}`
+            : "Connexion Google impossible. Vérifie que le fournisseur est configuré.",
+        );
+      } else if (data?.url) {
+        window.location.assign(data.url);
+      }
+    } catch (error) {
+      setMsg(
+        error instanceof Error
+          ? `Connexion Google impossible : ${error.message}`
+          : "Connexion Google impossible. Réessaie dans quelques instants.",
+      );
     } finally {
       setBusy(false);
     }

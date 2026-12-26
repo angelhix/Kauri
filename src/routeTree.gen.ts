@@ -18,6 +18,7 @@ import { Route as MarcheRouteImport } from './routes/marche'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedPortefeuilleRouteImport } from './routes/_authenticated/portefeuille'
 import { Route as AuthenticatedPortefeuillesRouteImport } from './routes/_authenticated/portefeuilles'
+import { Route as AuthenticatedProfilRouteImport } from './routes/_authenticated/profil'
 import { Route as AuthenticatedPropositionsRouteImport } from './routes/_authenticated/propositions'
 import { Route as AuthenticatedTransactionsRouteImport } from './routes/_authenticated/transactions'
 import { Route as DemoDashboardRouteImport } from './routes/demo/dashboard'
@@ -73,6 +74,11 @@ const AuthenticatedPortefeuillesRoute =
     path: '/portefeuilles',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedProfilRoute = AuthenticatedProfilRouteImport.update({
+  id: '/profil',
+  path: '/profil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPropositionsRoute =
   AuthenticatedPropositionsRouteImport.update({
     id: '/propositions',
@@ -125,6 +131,7 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/propositions': typeof AuthenticatedPropositionsRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
@@ -143,6 +150,7 @@ export interface FileRoutesByTo {
   '/dashboard': typeof AuthenticatedDashboardRoute
   '/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/profil': typeof AuthenticatedProfilRoute
   '/propositions': typeof AuthenticatedPropositionsRoute
   '/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
@@ -163,6 +171,7 @@ export interface FileRoutesById {
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
   '/_authenticated/portefeuille': typeof AuthenticatedPortefeuilleRoute
   '/_authenticated/portefeuilles': typeof AuthenticatedPortefeuillesRoute
+  '/_authenticated/profil': typeof AuthenticatedProfilRoute
   '/_authenticated/propositions': typeof AuthenticatedPropositionsRoute
   '/_authenticated/transactions': typeof AuthenticatedTransactionsRoute
   '/demo/dashboard': typeof DemoDashboardRoute
@@ -183,6 +192,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/portefeuille'
     | '/portefeuilles'
+    | '/profil'
     | '/propositions'
     | '/transactions'
     | '/demo/dashboard'
@@ -201,6 +211,7 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/portefeuille'
     | '/portefeuilles'
+    | '/profil'
     | '/propositions'
     | '/transactions'
     | '/demo/dashboard'
@@ -220,6 +231,7 @@ export interface FileRouteTypes {
     | '/_authenticated/dashboard'
     | '/_authenticated/portefeuille'
     | '/_authenticated/portefeuilles'
+    | '/_authenticated/profil'
     | '/_authenticated/propositions'
     | '/_authenticated/transactions'
     | '/demo/dashboard'
@@ -304,6 +316,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedPortefeuillesRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/profil': {
+      id: '/_authenticated/profil'
+      path: '/profil'
+      fullPath: '/profil'
+      preLoaderRoute: typeof AuthenticatedProfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/propositions': {
       id: '/_authenticated/propositions'
       path: '/propositions'
@@ -367,6 +386,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
   AuthenticatedPortefeuilleRoute: typeof AuthenticatedPortefeuilleRoute
   AuthenticatedPortefeuillesRoute: typeof AuthenticatedPortefeuillesRoute
+  AuthenticatedProfilRoute: typeof AuthenticatedProfilRoute
   AuthenticatedPropositionsRoute: typeof AuthenticatedPropositionsRoute
   AuthenticatedTransactionsRoute: typeof AuthenticatedTransactionsRoute
 }
@@ -375,6 +395,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
   AuthenticatedPortefeuilleRoute: AuthenticatedPortefeuilleRoute,
   AuthenticatedPortefeuillesRoute: AuthenticatedPortefeuillesRoute,
+  AuthenticatedProfilRoute: AuthenticatedProfilRoute,
   AuthenticatedPropositionsRoute: AuthenticatedPropositionsRoute,
   AuthenticatedTransactionsRoute: AuthenticatedTransactionsRoute,
 }
